@@ -64,6 +64,9 @@ details[open]{border-color:var(--pink)}
 @media(max-width:520px){.lyr{padding:4px 18px 20px 20px}}
 .cover{padding:4px 18px 20px 72px;color:var(--soft);font-size:15px}
 @media(max-width:520px){.cover{padding-left:20px}}
+.read{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;font-weight:800;font-size:17px;text-decoration:none;color:#1a0d2b;background:var(--acc);margin:4px 0 10px}
+.read:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.cover p{margin:0}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:800;text-decoration:none;color:var(--plum);background:var(--acc)}
 .links a.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
@@ -114,9 +117,8 @@ const chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentC
 const body = s => {
   if (s.l) return '<div class="lyr">' + s.l.map(st => '<p>' + st.map(esc).join('<br>') + '</p>').join('') + '</div>';
   const q = encodeURIComponent(s.t + ' ' + s.by);
-  return '<div class="cover">Versión de <strong>' + esc(s.by) + '</strong>. Su letra puedes leerla en Genius.' +
-    '<div class="links"><a href="https://genius.com/search?q=' + q + '" target="_blank" rel="noopener">Ver letra</a>' +
-    '<a class="alt" href="https://open.spotify.com/search/' + q + '" target="_blank" rel="noopener">Escuchar en Spotify</a></div></div>';
+  return '<div class="cover"><a class="read" href="https://genius.com/search?q=' + q + '" target="_blank" rel="noopener">Leer la letra</a>' +
+    '<p>Versión de <strong>' + esc(s.by) + '</strong>. La letra se abre en Genius.</p></div>';
 };
 const list = document.getElementById('list');
 list.innerHTML = SONGS.map(s =>
