@@ -116,9 +116,15 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const body = s => {
   if (s.l) return '<div class="lyr">' + s.l.map(st => '<p>' + st.map(esc).join('<br>') + '</p>').join('') + '</div>';
-  const q = encodeURIComponent(s.t + ' ' + s.by);
-  return '<div class="cover"><a class="read" href="https://genius.com/search?q=' + q + '" target="_blank" rel="noopener">Leer la letra</a>' +
-    '<p>Versión de <strong>' + esc(s.by) + '</strong>. La letra se abre en Genius.</p></div>';
+  const L = {
+    7: ['Leer la letra', 'https://www.letras.com/antonio-vega/437854/'],
+    9: ['Leer la letra', 'https://acordes.lacuerda.net/burning/una_noche_sin_ti.shtml']
+  };
+  const yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(s.t + ' ' + s.by);
+  const l = L[s.n];
+  return '<div class="cover">' + (l
+    ? '<a class="read" href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a><p>Versión de <strong>' + esc(s.by) + '</strong>.</p>'
+    : '<a class="read" href="' + yt + '" target="_blank" rel="noopener">Escuchar la canción</a><p>Versión de <strong>' + esc(s.by) + '</strong>. Su letra no está publicada en ninguna web de letras.</p>') + '</div>';
 };
 const list = document.getElementById('list');
 list.innerHTML = SONGS.map(s =>
